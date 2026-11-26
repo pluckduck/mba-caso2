@@ -2,7 +2,7 @@
 // num quadro 16:9 de 13,333 x 7,5). A mesma descrição alimenta a visualização em HTML e a exportação em PPTX,
 // o que garante que o arquivo exportado corresponda ao que se vê na tela e permaneça editável no PowerPoint.
 import { fonteCss, fontePptx, misturar, luminancia } from './themes.js';
-import { CENARIOS, DIMENSOES, variaveisAtivas, horizonteTxt, simular, origemValor, numSimples, direcao, catalogo, quadro, nomeComUnidade, nomeJaTemUnidade, SETA as GLIFO } from './modelo.js';
+import { CENARIOS, DIMENSOES, variaveisAtivas, horizonteTxt, simular, origemValor, numSimples, movimentoCenario, catalogo, quadro, nomeComUnidade, nomeJaTemUnidade, SETA as GLIFO } from './modelo.js';
 import { FOCUS, IPEA, fmt, comUnidade } from './refdata.js';
 
 export const W = 13.333, H = 7.5;
@@ -466,10 +466,8 @@ const SETA = { sobe: '↑', cai: '↓', estavel: '(estável)' };
 const F4 = () => `elaboração do autor com base em ${FONTE_FOCUS()} e ${FONTE_IPEA()}.`;
 // Movimento da variável no cenário base em relação ao dado observado ("hoje"); sem dado observado, em relação à evidência registrada.
 function movimentoBase(caso, v) {
-  const q = quadro(v);
-  const base = numSimples(caso.cenarios.base.traj[v.uid]?.valor);
-  const ref = q.hoje ? q.hoje.num : numSimples(v.valorNum);
-  return { d: direcao(base, ref), base, ref, deHoje: Boolean(q.hoje), casas: q.hoje?.casas ?? 2 };
+  const m = movimentoCenario(caso, v, 'base');
+  return { ...m, base: m.valor };
 }
 function paginas4(ctx) {
   const vars = variaveisAtivas(ctx.caso);

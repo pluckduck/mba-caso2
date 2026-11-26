@@ -354,6 +354,20 @@ export function direcao(valor, referencia) {
   return a > b ? 'sobe' : 'cai';
 }
 
+// Movimento da variável em um cenário. Regra única, usada pela etapa 4, pelos slides e pelo relatório:
+// o cenário base é comparado com o dado observado ("hoje") e, sem dado observado, com o dado registrado na etapa 2;
+// os cenários favorável e adverso são comparados com o cenário base.
+export function movimentoCenario(caso, v, sId) {
+  const base = numSimples(caso.cenarios.base.traj[v.uid]?.valor);
+  if (sId === 'base') {
+    const hoje = quadro(v).hoje;
+    const ref = hoje ? hoje.num : numSimples(v.valorNum);
+    return { d: direcao(base, ref), valor: base, ref, deHoje: Boolean(hoje), refTxt: hoje ? 'ante hoje' : 'ante o dado atual', casas: hoje?.casas ?? 2 };
+  }
+  const valor = numSimples(caso.cenarios[sId]?.traj[v.uid]?.valor);
+  return { d: direcao(valor, base), valor, ref: base, deHoje: false, refTxt: 'ante o cenário base', casas: 2 };
+}
+
 // Simulador de sensibilidade: variação estimada da receita em cada cenário, em relação ao cenário base.
 // É um exercício do autor (hipótese), não uma projeção das fontes.
 export function simular(caso) {

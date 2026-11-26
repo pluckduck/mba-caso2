@@ -3,7 +3,7 @@
 // impressão em PDF e o arquivo do Word. A aparência é fixa: o tema visual vale só para os slides.
 import { h } from './ui.js';
 import { FOCUS, IPEA, fmt, comUnidade } from './refdata.js';
-import { CENARIOS, DIMENSOES, variaveisAtivas, horizonteTxt, mesesHorizonte, simular, origemValor, numSimples, direcao, quadro, catalogo, serieDe, observadoEm, cenariosTxt, SETA } from './modelo.js';
+import { CENARIOS, DIMENSOES, variaveisAtivas, horizonteTxt, mesesHorizonte, simular, origemValor, numSimples, movimentoCenario, quadro, catalogo, serieDe, observadoEm, cenariosTxt, SETA } from './modelo.js';
 import { zip } from './zip.js';
 
 const limpo = s => String(s ?? '').trim();
@@ -15,13 +15,8 @@ const nota = txt => ({ t: 'nota', txt });
 const TXT_DIR = { sobe: 'sobe', cai: 'cai', estavel: 'fica estável' };
 // Movimento da variável no cenário: o base é comparado com o dado de hoje; os demais, com o cenário base.
 function movimento(caso, v, sId) {
-  const base = caso.cenarios.base.traj[v.uid]?.valor;
-  if (sId === 'base') {
-    const q = quadro(v), d = direcao(base, q.hoje ? q.hoje.num : v.valorNum);
-    return d ? { dir: d, txt: `${TXT_DIR[d]} ${q.hoje ? 'ante hoje' : 'ante o dado atual'}` } : null;
-  }
-  const d = direcao(caso.cenarios[sId].traj[v.uid]?.valor, base);
-  return d ? { dir: d, txt: `${TXT_DIR[d]} ante o cenário base` } : null;
+  const { d, refTxt } = movimentoCenario(caso, v, sId);
+  return d ? { dir: d, txt: `${TXT_DIR[d]} ${refTxt}` } : null;
 }
 
 function blocoQuadro(v) {

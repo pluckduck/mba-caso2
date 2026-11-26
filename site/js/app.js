@@ -4,7 +4,7 @@ import { h, campo, botao, aviso, modal, selo, barrasGrupos, anel, montarSlide } 
 import { FOCUS, IPEA, VARIAVEIS, GRUPOS, variaveisDoGrupo, FONTES_CONSULTA, referenciasPublicadas, fmt, plural, comUnidade } from './refdata.js';
 import { TEMAS, FONTES_TIPO, OPCOES_ELEMENTOS, ROTULOS_CORES, resolverTema, aplicarTemaNaInterface, contraste, luminancia, misturar } from './themes.js';
 import { CENARIOS, DIMENSOES, NATUREZAS, ETAPAS, casoVazio, normalizar, novaVariavel, novaDecisao, variaveisAtivas, catalogo, mesesHorizonte,
-  horizonteTxt, direcao, simular, validar, progresso, numSimples, uid, sugestaoEvidencia, opcoesEvidencia, mesmaOrigem, quadro, SETA,
+  horizonteTxt, movimentoCenario, simular, validar, progresso, numSimples, uid, sugestaoEvidencia, opcoesEvidencia, mesmaOrigem, quadro, SETA,
   origemValor, rotuloOrigem, nomeComUnidade, marcadoresEm, textosComMarcador, MARCADORES, origemDaReferencia, registrarDigitacao, marcarComoHipotese, avisosDoValor, listaPublicadas, listaHipoteses, avisoPublicadas, avisosConsultas, equivalenteAtual, divergencias } from './modelo.js';
 import { construir, exportarPptx, notasApresentador, renderHTML, paginaDoSlide, TITULOS, capacidade, limparTexto } from './slides.js';
 import { montarRelatorio, relatorioHTML, exportarDocx, nomeDoArquivo } from './relatorio.js';
@@ -752,10 +752,8 @@ function etapa3() {
 // ---------- Etapa 4 ----------
 const ROT_DIR = { sobe: '↑ sobe', cai: '↓ cai', estavel: '→ estável' };
 function direcaoCenario(v, sId) {
-  const c = estado.caso;
-  return sId === 'base'
-    ? { d: direcao(c.cenarios.base.traj[v.uid]?.valor, v.valorNum), ref: 'ante o dado atual' }
-    : { d: direcao(c.cenarios[sId].traj[v.uid]?.valor, c.cenarios.base.traj[v.uid]?.valor), ref: 'ante o cenário base' };
+  const { d, refTxt } = movimentoCenario(estado.caso, v, sId);
+  return { d, ref: refTxt };
 }
 function etapa4() {
   const c = estado.caso, vars = variaveisAtivas(c);
