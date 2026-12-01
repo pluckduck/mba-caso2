@@ -2,6 +2,15 @@
 [build]
   publish = "site"
 
+# O Caso 2 mudou para o portal SalesTech+. Qualquer página deste endereço leva
+# para o portal, onde a pessoa entra com a mesma conta e encontra o seu caso.
+# O "#..." do link (por exemplo, o de troca de senha) é mantido pelo navegador.
+[[redirects]]
+  from = "/*"
+  to = "https://salestechplus.netlify.app/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
